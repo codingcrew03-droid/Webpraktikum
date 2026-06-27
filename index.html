@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LexAeterna | Kantor Hukum Profesional</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<style>
+    /* RESET STYLES & VARIABLES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg-color: #F9F8F6;       /* Soft Cream */
+    --primary-color: #3A4D63;  /* Muted Slate Blue */
+    --accent-color: #C5A059;   /* Soft Gold */
+    --text-dark: #2F3E46;      /* Charcoal */
+    --text-light: #F0F4F8;     /* Off-White */
+    --card-bg: #FFFFFF;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+/* NAVIGATION */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: rgba(255, 255, 255, 0.95);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.03);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.logo span {
+    color: var(--accent-color);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li {
+    margin-left: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 400;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--accent-color);
+}
+
+/* HERO SECTION */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(58, 77, 99, 0.7), rgba(58, 77, 99, 0.85)), 
+                url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: var(--text-light);
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+    font-weight: 300;
+    opacity: 0.9;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 35px;
+    background-color: var(--accent-color);
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(197, 160, 89, 0.3);
+}
+
+.btn:hover {
+    background-color: #B38F4B;
+    transform: translateY(-2px);
+}
+
+/* SERVICES SECTION */
+.services {
+    padding: 100px 8%;
+    text-align: center;
+}
+
+.services h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #778899;
+    margin-bottom: 50px;
+}
+
+.services-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.service-card {
+    background: var(--card-bg);
+    padding: 40px 30px;
+    border-radius: 8px;
+    width: 320px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.02);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-bottom: 3px solid transparent;
+}
+
+/* Efek Interaktif Hover pada Card */
+.service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(58, 77, 99, 0.08);
+    border-bottom: 3px solid var(--accent-color);
+}
+
+.service-card .icon {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    margin-bottom: 15px;
+    color: var(--primary-color);
+    font-family: 'Playfair Display', serif;
+}
+
+/* CONTACT SECTION */
+.contact {
+    background-color: #EBF0F5; /* Soft Muted Blue Blue-grey tint */
+    padding: 90px 8%;
+    display: flex;
+    justify-content: center;
+}
+
+.contact-box {
+    background: white;
+    padding: 50px;
+    border-radius: 8px;
+    max-width: 600px;
+    width: 100%;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+    text-align: center;
+}
+
+.contact-box h2 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+.contact-box p {
+    margin-bottom: 30px;
+    color: #778899;
+}
+
+form input, form textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 20px;
+    border: 1px solid #DCDCDC;
+    border-radius: 4px;
+    background-color: #FAFAFA;
+    font-family: inherit;
+    outline: none;
+    transition: border 0.3s ease;
+}
+
+form input:focus, form textarea:focus {
+    border: 1px solid var(--accent-color);
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s ease;
+}
+
+.btn-submit:hover {
+    background-color: #2D3A4A;
+}
+
+/* FEEDBACK FORM */
+#formFeedback {
+    margin-top: 20px;
+    padding: 10px;
+    border-radius: 4px;
+    font-weight: 600;
+}
+.success { background-color: #D4EDDA; color: #155724; }
+.hidden { display: none; }
+
+/* FOOTER */
+footer {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    text-align: center;
+    padding: 30px;
+    font-size: 0.9rem;
+    opacity: 0.95;
+}
+
+/* RESPONSIVE (Untuk Handphone) */
+.burger { display: none; cursor: pointer; }
+.burger div { width: 25px; height: 3px; background-color: var(--text-dark); margin: 5px; }
+
+@media screen and (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero-content h1 { font-size: 2.3rem; }
+    .services-container { flex-direction: column; align-items: center; }
+}
+</style>
+<body>
+
+    <header>
+        <div class="logo">Lex<span>Aeterna</span></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#about">Tentang Kami</a></li>
+                <li><a href="#services">Layanan</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+        <div class="burger">
+            <div class="line1"></div>
+            <div class="line2"></div>
+            <div class="line3"></div>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Keadilan & Integritas Terpercaya</h1>
+            <p>Kami hadir untuk memberikan solusi hukum yang jernih, terarah, dan berpihak pada kebenaran demi ketenangan hidup Anda.</p>
+            <a href="#contact" class="btn">Konsultasi Sekarang</a>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <h2>Layanan Hukum Kami</h2>
+        <p class="subtitle">Berpengalaman menangani berbagai kasus dengan pendekatan humanis</p>
+        <div class="services-container">
+            <div class="service-card">
+                <div class="icon">⚖️</div>
+                <h3>Hukum Perdata</h3>
+                <p>Perlindungan hak-hak pribadi, sengketa aset, bisnis, keluarga, dan perjanjian kontrak hukum.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon">🏢</div>
+                <h3>Hukum Bisnis & Korporasi</h3>
+                <p>Pendampingan legalitas perusahaan, merger, akuisisi, hingga kepatuhan regulasi bisnis.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon">💼</div>
+                <h3>Hukum Ketenagakerjaan</h3>
+                <p>Penyelesaian perselisihan hubungan industrial, kontrak kerja, dan hak-hak pekerja/pemberi kerja.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <div class="contact-box">
+            <h2>Hubungi Konsultan Hukum</h2>
+            <p>Jadwalkan konsultasi awal secara rahasia dan profesional.</p>
+            <form id="consultationForm">
+                <input type="text" id="name" placeholder="Nama Lengkap" required>
+                <input type="email" id="email" placeholder="Alamat Email" required>
+                <textarea id="message" rows="5" placeholder="Ceritakan singkat masalah hukum Anda..." required></textarea>
+                <button type="submit" class="btn-submit">Kirim Pesan</button>
+            </form>
+            <div id="formFeedback" class="hidden"></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 LexAeterna Law Firm. Semua Hak Dilindungi.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+<script>
+    // Validasi Interaktif untuk Form Kontak Konsultasi
+document.getElementById('consultationForm').addEventListener('submit', function(event) {
+    event.preventDefault(); // Mencegah reload halaman
+
+    // Ambil input data
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const feedback = document.getElementById('formFeedback');
+
+    // Tampilkan respon sukses interaktif jika form terisi
+    if(name && email) {
+        feedback.innerText = `Terima kasih, Halo ${name}! Tim hukum kami akan menghubungi Anda di ${email} dalam waktu maksimal 1x24 jam.`;
+        feedback.className = "success"; // Menambahkan style sukses dari CSS
+        
+        // Reset form setelah dikirim
+        document.getElementById('consultationForm').reset();
+
+        // Hilangkan notifikasi sukses setelah 5 detik
+        setTimeout(() => {
+            feedback.className = "hidden";
+        }, 5000);
+    }
+});
+</script>
